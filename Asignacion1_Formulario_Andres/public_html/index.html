@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulario de Registro - Asignación I</title>
+
+  <style>
+    body { font-family: Arial, sans-serif; background:#f5f6f8; margin:0; }
+    header { background:#0b7285; color:white; padding:18px; text-align:center; }
+    main { max-width: 780px; margin: 20px auto; background:white; padding:20px; border-radius:10px; }
+    fieldset { border:1px solid #d0d0d0; border-radius:10px; padding:16px; margin-bottom:16px; }
+    legend { padding:0 8px; font-weight:bold; }
+    .fila { display:flex; gap:12px; flex-wrap:wrap; }
+    .campo { flex:1; min-width:240px; margin-bottom:12px; }
+    label { display:block; font-weight:600; margin-bottom:6px; }
+    input, select, textarea { width:100%; padding:10px; border:1px solid #cfcfcf; border-radius:8px; }
+    textarea { resize: vertical; min-height: 90px; }
+    .opciones label { display:inline-block; font-weight:normal; margin-right:14px; }
+    .botones { display:flex; gap:10px; justify-content:flex-end; }
+    button { padding:10px 14px; border:none; border-radius:8px; cursor:pointer; }
+    .btnEnviar { background:#1971c2; color:white; }
+    .btnLimpiar { background:#adb5bd; }
+    footer { text-align:center; padding:14px; color:#666; font-size: 0.9rem; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Registro de Usuario</h1>
+    <p>Asignación I - Programación III</p>
+  </header>
+
+  <main>
+    <h2>Formulario</h2>
+    <p>Complete los datos solicitados para simular un registro.</p>
+
+    <form action="#" method="post">
+
+      <fieldset>
+        <legend>Datos personales</legend>
+
+        <div class="fila">
+          <div class="campo">
+            <label for="nombreCompleto">Nombre completo *</label>
+            <input
+              type="text"
+              id="nombreCompleto"
+              name="nombreCompleto"
+              placeholder="Ej: Pepito Grillo"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico *</label>
+            <input
+              type="email"
+              id="correo"
+              name="correo"
+              placeholder="ejemplo@correo.com"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="fila">
+          <div class="campo">
+            <label for="contrasena">Contraseña *</label>
+            <input
+              type="password"
+              id="contrasena"
+              name="contrasena"
+              placeholder="Mínimo 6 caracteres"
+              minlength="6"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="edad">Edad (número) *</label>
+            <input
+              type="number"
+              id="edad"
+              name="edad"
+              placeholder="Ej: 20"
+              min="1"
+              max="120"
+              required
+            />
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Preferencias</legend>
+
+        <div class="campo">
+          <label>Tipo de usuario *</label>
+          <div class="opciones">
+            <label><input type="radio" name="tipoUsuario" value="estudiante" required /> Estudiante</label>
+            <label><input type="radio" name="tipoUsuario" value="cliente" /> Cliente</label>
+            <label><input type="radio" name="tipoUsuario" value="administrador" /> Administrador</label>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="sede">Sede *</label>
+          <select id="sede" name="sede" required>
+            <option value="" selected disabled>Seleccione una opción</option>
+            <option value="sanJose">San José</option>
+            <option value="heredia">Heredia</option>
+            <option value="alajuela">Alajuela</option>
+            <option value="cartago">Cartago</option>
+            <option value="puntarenas">Puntarenas</option>
+            <option value="guanacaste">Guanacaste</option>
+            <option value="limon">Limón</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label>
+            <input type="checkbox" id="terminos" name="terminos" required />
+            Acepto términos y condiciones *
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Comentarios</legend>
+
+        <div class="campo">
+          <label for="comentarios">Observaciones</label>
+          <textarea
+            id="comentarios"
+            name="comentarios"
+            placeholder="Escriba algún comentario o detalle adicional..."
+          ></textarea>
+        </div>
+      </fieldset>
+
+      <div class="botones">
+        <button type="reset" class="btnLimpiar">Limpiar</button>
+        <button type="submit" class="btnEnviar">Enviar</button>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    2026 - Registro (Asignación I)
+  </footer>
+</body>
+</html>
